@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Tracks | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+        <header class="workspace-topbar">
+            <div>
+                <p class="sidebar-label">MY WORKSPACE / LEARNING</p>
+                <h2>Learning Tracks</h2>
+            </div>
+            <span>Learn. Practice. Improve.</span>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="page-heading">
+                <h1>My Learning Journey</h1>
+                <p>Organize your learning goals and track your progress.</p>
+            </div>
+
+            <div class="workspace-card">
+                <h3>Add a Learning Track</h3>
+
+                <form id="learningForm" class="workspace-form">
+
+                    <input
+                        type="text"
+                        id="trackName"
+                        placeholder="Track name (e.g. Python, DSA, Generative AI)"
+                        required
+                    >
+
+                    <textarea
+                        id="trackDescription"
+                        placeholder="What do you want to learn?"
+                    ></textarea>
+
+                    <button type="submit" class="primary-button">
+                        + Add Learning Track
+                    </button>
+
+                </form>
+
+                <p id="learningMessage" class="workspace-message"></p>
+            </div>
+
+            <div class="page-heading" style="margin-top:35px;">
+                <h2>Your Learning Tracks</h2>
+                <p>Update your progress as you move forward.</p>
+            </div>
+
+            <div id="learningList" class="workspace-grid">
+                <p>Loading learning tracks...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="workspace.js"></script>
+    <script src="learning.js"></script>
+
+</body>
+</html>

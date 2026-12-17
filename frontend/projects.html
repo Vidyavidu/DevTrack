@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+        <header class="workspace-topbar">
+            <div>
+                <p class="sidebar-label">MY WORKSPACE / PROJECTS</p>
+                <h2>My Projects</h2>
+            </div>
+            <span>Build. Track. Grow.</span>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="page-heading">
+                <h1>Project Workspace</h1>
+                <p>Manage your projects, track milestones and pick up where you left off.</p>
+            </div>
+
+            <div class="workspace-card">
+                <h3>Create a New Project</h3>
+
+                <form id="projectForm" class="workspace-form">
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="Project name"
+                        required
+                    >
+
+                    <textarea
+                        id="projectDescription"
+                        placeholder="What is this project about?"
+                    ></textarea>
+
+                    <select id="projectStatus">
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <button type="submit" class="primary-button">
+                        + Add Project
+                    </button>
+                </form>
+
+                <p id="projectMessage" class="workspace-message"></p>
+            </div>
+
+            <div class="page-heading" style="margin-top:35px;">
+                <h2>Your Projects</h2>
+                <p>Every project, its milestones and current progress.</p>
+            </div>
+
+            <div id="projectsList" class="workspace-grid">
+                <p>Loading projects...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="workspace.js"></script>
+    <script src="projects.js"></script>
+
+</body>
+</html>

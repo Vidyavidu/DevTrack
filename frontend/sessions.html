@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Logger | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+
+        <header class="workspace-topbar">
+            <div>
+                <p class="sidebar-label">MY WORKSPACE / SESSIONS</p>
+                <h2>Session Logger</h2>
+            </div>
+            <span>Track your effort.</span>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="page-heading">
+                <h1>Log Your Work Session</h1>
+                <p>Track the time you spend building and learning.</p>
+            </div>
+
+            <div class="workspace-card">
+
+                <form id="sessionForm" class="workspace-form">
+
+                    <label for="sessionCategory">Session Category</label>
+                    <select id="sessionCategory" required>
+                        <option value="Building">Building a Project</option>
+                        <option value="Learning">Learning / Studying</option>
+                    </select>
+
+                    <label for="sessionReference">Select Project / Learning Track</label>
+                    <select id="sessionReference" required>
+                        <option value="">Select a category first</option>
+                    </select>
+
+                    <label for="sessionDuration">Duration (minutes)</label>
+                    <input
+                        type="number"
+                        id="sessionDuration"
+                        min="1"
+                        placeholder="Example: 60"
+                        required
+                    >
+
+                    <label for="sessionDate">Session Date</label>
+                    <input type="date" id="sessionDate" required>
+
+                    <label for="sessionNotes">What did you work on?</label>
+                    <textarea
+                        id="sessionNotes"
+                        placeholder="Example: Completed the Flask API and tested login..."
+                    ></textarea>
+
+                    <button type="submit" class="primary-button">
+                        + Save Session
+                    </button>
+
+                </form>
+
+                <p id="sessionMessage" class="workspace-message"></p>
+
+            </div>
+
+            <div class="page-heading" style="margin-top:35px;">
+                <h2>Session History</h2>
+                <p>Review your previous building and learning sessions.</p>
+            </div>
+
+            <div id="sessionsList" class="workspace-grid">
+                <p>Loading sessions...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="workspace.js"></script>
+    <script src="sessions.js"></script>
+
+</body>
+</html>

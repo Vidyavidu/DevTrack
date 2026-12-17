@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Journal | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+
+        <header class="workspace-topbar">
+            <div>
+                <p class="sidebar-label">MY WORKSPACE / JOURNAL</p>
+                <h2>Learning Journal</h2>
+            </div>
+            <span>Reflect. Record. Remember.</span>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="page-heading">
+                <h1>My Learning Journal</h1>
+                <p>Capture what you learn, one day at a time.</p>
+            </div>
+
+            <div class="workspace-card">
+
+                <h3>What Did You Learn Today?</h3>
+
+                <form id="journalForm" class="workspace-form">
+
+                    <label for="journalTitle">Title</label>
+                    <input
+                        type="text"
+                        id="journalTitle"
+                        placeholder="Example: Understanding Python Functions"
+                        required
+                    >
+
+                    <label for="journalContent">Learning Notes</label>
+                    <textarea
+                        id="journalContent"
+                        placeholder="Write what you learned today..."
+                        required
+                    ></textarea>
+
+                    <label for="journalDate">Date</label>
+                    <input type="date" id="journalDate" required>
+
+                    <button type="submit" class="primary-button">
+                        + Save Journal Entry
+                    </button>
+
+                </form>
+
+                <p id="journalMessage" class="workspace-message"></p>
+
+            </div>
+
+            <div class="page-heading" style="margin-top:35px;">
+                <h2>Previous Entries</h2>
+                <p>Search and revisit your learning journey.</p>
+            </div>
+
+            <div class="workspace-card">
+                <input
+                    type="search"
+                    id="journalSearch"
+                    placeholder="Search your journal..."
+                >
+            </div>
+
+            <div id="journalList" class="workspace-grid">
+                <p>Loading journal entries...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="workspace.js"></script>
+    <script src="journal.js"></script>
+
+</body>
+</html>

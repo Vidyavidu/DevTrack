@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+    <link rel="stylesheet" href="tasks.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+
+        <header class="workspace-topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong>My Tasks</strong>
+            </div>
+            <span class="topbar-right">✦ Stay organized</span>
+        </header>
+
+        <div class="workspace-content">
+
+            <section class="page-heading">
+                <p class="eyebrow">TASK MANAGEMENT</p>
+                <h1>My Tasks ✦</h1>
+                <p>Plan your work, manage deadlines and celebrate progress.</p>
+            </section>
+
+            <!-- TASK STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">Total Tasks</div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Completed</div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks accomplished</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Pending</div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks to complete</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Completion Rate</div>
+                    <h2 id="completionRate">0%</h2>
+                    <p>Overall progress</p>
+                </div>
+
+            </section>
+
+            <!-- ADD TASK -->
+            <section class="workspace-card">
+                <h3>Add a New Task</h3>
+                <p>Create a task and set its priority and deadline.</p>
+
+                <div class="task-form-grid">
+
+                    <div>
+                        <label for="taskInput">Task Name</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What do you need to do?"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+
+                    <div class="task-add-action">
+                        <button id="addTaskBtn" type="button">+ Add Task</button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- TASK FILTERS -->
+            <section class="workspace-card">
+                <h3>Manage Your Tasks</h3>
+
+                <div class="task-filter-grid">
+
+                    <input
+                        type="search"
+                        id="taskSearch"
+                        placeholder="Search tasks..."
+                    >
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="sortTasks">
+                        <option value="default">Default Order</option>
+                        <option value="due-asc">Earliest Deadline</option>
+                        <option value="due-desc">Latest Deadline</option>
+                    </select>
+
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+            </section>
+
+            <!-- UPCOMING DEADLINES -->
+            <section class="workspace-card">
+                <h3>Upcoming Deadlines</h3>
+                <p>Keep an eye on your pending deadlines.</p>
+
+                <div id="upcomingDeadlinesList" class="task-list"></div>
+            </section>
+
+            <!-- TASK CHARTS -->
+            <section class="workspace-grid task-charts-grid">
+
+                <div class="workspace-card">
+                    <h3>Task Distribution</h3>
+                    <p>Completed versus pending tasks.</p>
+                    <div class="task-chart-container">
+                        <canvas id="taskDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="workspace-card">
+                    <h3>Task Productivity</h3>
+                    <p>Your overall task summary.</p>
+                    <div class="task-chart-container">
+                        <canvas id="productivityChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- EDIT TASK MODAL -->
+    <div id="editTaskModal" class="task-modal">
+
+        <div class="task-modal-content">
+
+            <h3>Edit Task</h3>
+
+            <form id="editTaskForm">
+
+                <label for="editTaskName">Task Name</label>
+                <input type="text" id="editTaskName" required>
+
+                <label for="editTaskPriority">Priority</label>
+                <select id="editTaskPriority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="editTaskDueDate">Due Date</label>
+                <input type="date" id="editTaskDueDate">
+
+                <div class="task-modal-actions">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="secondary-button"
+                        onclick="closeEditModal()">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="workspace.js"></script>
+    <script src="tasks.js"></script>
+    <script src="workspace.js"></script>
+    <script src="tasks.js"></script>
+
+</body>
+</html>

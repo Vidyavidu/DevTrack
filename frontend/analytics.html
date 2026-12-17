@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+
+        <header class="workspace-topbar">
+            <div>
+                <p class="sidebar-label">MY WORKSPACE / ANALYTICS</p>
+                <h2>Productivity Analytics</h2>
+            </div>
+            <span>Measure your growth.</span>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="page-heading">
+                <h1>Your Productivity Insights</h1>
+                <p>Track your progress daily, monthly and yearly.</p>
+            </div>
+
+            <!-- Analytics Filters -->
+            <div class="workspace-card">
+
+                <h3>Select Analytics Period</h3>
+
+                <div class="workspace-form">
+
+                    <label for="analyticsPeriod">View</label>
+
+                    <select id="analyticsPeriod">
+                        <option value="daily">Daily View</option>
+                        <option value="monthly" selected>Monthly View</option>
+                        <option value="yearly">Yearly View</option>
+                    </select>
+
+                    <div id="dailyFilter">
+                        <label for="analyticsDate">Select Date</label>
+                        <input type="date" id="analyticsDate">
+                    </div>
+
+                    <div id="monthlyFilter">
+                        <label for="analyticsMonth">Select Month</label>
+                        <input type="month" id="analyticsMonth">
+                    </div>
+
+                    <div id="yearlyFilter">
+                        <label for="analyticsYear">Select Year</label>
+                        <input
+                            type="number"
+                            id="analyticsYear"
+                            min="2020"
+                            max="2100"
+                            placeholder="Enter year"
+                        >
+                    </div>
+
+                    <button
+                        type="button"
+                        id="applyAnalyticsFilter"
+                        class="primary-button">
+                        View Analytics
+                    </button>
+
+                </div>
+
+                <p id="analyticsMessage" class="workspace-message"></p>
+
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="page-heading" style="margin-top:30px;">
+                <h2>Performance Summary</h2>
+                <p id="analyticsPeriodLabel">Your selected period.</p>
+            </div>
+
+            <div class="workspace-grid">
+
+                <div class="workspace-card">
+                    <p>Total Time Tracked</p>
+                    <h2 id="totalTime">0h 0m</h2>
+                </div>
+
+                <div class="workspace-card">
+                    <p>Building Time</p>
+                    <h2 id="buildingTime">0h 0m</h2>
+                </div>
+
+                <div class="workspace-card">
+                    <p>Learning Time</p>
+                    <h2 id="learningTime">0h 0m</h2>
+                </div>
+
+                <div class="workspace-card">
+                    <p>Active Days</p>
+                    <h2 id="activeDays">0</h2>
+                </div>
+
+            </div>
+
+            <!-- Build vs Learn -->
+            <div class="workspace-card" style="margin-top:25px;">
+
+                <h3>Build vs Learn</h3>
+                <p>How you divided your time during this period.</p>
+
+                <div style="max-width:420px; margin:20px auto;">
+                    <canvas id="buildLearnChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- Productivity Trend -->
+            <div class="workspace-card" style="margin-top:25px;">
+
+                <h3>Productivity Trend</h3>
+                <p>Track how your activity changes throughout the selected period.</p>
+
+                <div style="margin-top:20px;">
+                    <canvas id="productivityTrendChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- Project Breakdown -->
+            <div class="workspace-card" style="margin-top:25px;">
+
+                <h3>Project-wise Breakdown</h3>
+                <p>See how much time you invested in each project.</p>
+
+                <div style="margin-top:20px;">
+                    <canvas id="projectChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- Consistency Calendar -->
+            <div class="workspace-card" style="margin-top:25px;">
+
+                <h3>Consistency Tracker</h3>
+                <p>Your active and inactive days during the selected period.</p>
+
+                <div id="consistencyGrid" class="workspace-grid">
+                    <p>Loading consistency data...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="workspace.js"></script>
+    <script src="analytics.js"></script>
+
+</body>
+</html>

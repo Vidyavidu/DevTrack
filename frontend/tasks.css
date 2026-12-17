@@ -1,0 +1,269 @@
+
+/* TASK MANAGER */
+
+.task-form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    margin-top: 22px;
+}
+
+.task-form-grid > div,
+.task-modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.task-form-grid label,
+.task-modal-content label {
+    color: #CDAD69;
+    font-size: 13px;
+}
+
+.task-form-grid input,
+.task-form-grid select,
+.task-filter-grid input,
+.task-filter-grid select,
+.task-modal-content input,
+.task-modal-content select {
+    width: 100%;
+    padding: 12px;
+    background: #070706;
+    border: 1px solid rgba(205, 173, 105, 0.25);
+    border-radius: 7px;
+    color: #F7F4EC;
+    outline: none;
+}
+
+.task-form-grid input:focus,
+.task-form-grid select:focus,
+.task-filter-grid input:focus,
+.task-filter-grid select:focus,
+.task-modal-content input:focus,
+.task-modal-content select:focus {
+    border-color: #CDAD69;
+}
+
+.task-add-action button,
+.task-modal-actions button {
+    padding: 12px 18px;
+    background: #CDAD69;
+    color: #070706;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.task-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.task-item,
+.upcoming-deadline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: #070706;
+    border: 1px solid rgba(205, 173, 105, 0.15);
+    border-radius: 9px;
+}
+
+.task-details,
+.upcoming-deadline-details {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.task-name {
+    color: #F7F4EC;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-name.completed {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.priority-badge {
+    width: fit-content;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    background: #2D1F11;
+    color: #CDAD69;
+}
+
+.priority-badge.high {
+    color: #F2A39A;
+}
+
+.priority-badge.medium {
+    color: #CDAD69;
+}
+
+.priority-badge.low {
+    color: #A9C9A1;
+}
+
+.task-deadline,
+.upcoming-deadline-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.task-due-date {
+    color: #A6A29A;
+    font-size: 12px;
+}
+
+.deadline-status {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #2D1F11;
+}
+
+.deadline-status.overdue {
+    color: #F2A39A;
+}
+
+.deadline-status.due-today {
+    color: #F4E185;
+}
+
+.deadline-status.upcoming {
+    color: #A9C9A1;
+}
+
+.deadline-status.completed-status {
+    color: #A9C9A1;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.task-actions button {
+    padding: 8px 11px;
+    border: 1px solid #89612B;
+    border-radius: 6px;
+    background: #292C31;
+    color: #F7F4EC;
+    cursor: pointer;
+}
+
+.task-actions button:hover {
+    background: #2D1F11;
+    border-color: #CDAD69;
+}
+
+.empty-message {
+    color: #A6A29A;
+    text-align: center;
+    padding: 25px;
+}
+
+.task-charts-grid {
+    margin-top: 20px;
+}
+
+.task-chart-container {
+    height: 260px;
+    position: relative;
+    margin-top: 18px;
+}
+
+/* EDIT MODAL */
+
+.task-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.task-modal-content {
+    width: 100%;
+    max-width: 450px;
+    padding: 28px;
+    background: #292C31;
+    border: 1px solid #89612B;
+    border-radius: 12px;
+}
+
+.task-modal-content h3 {
+    color: #F4E185;
+    margin-bottom: 20px;
+}
+
+.task-modal-content form {
+    gap: 12px;
+}
+
+.task-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.task-modal-actions .secondary-button {
+    background: #2D1F11;
+    color: #F7F4EC;
+    border: 1px solid #89612B;
+}
+
+@media (max-width: 850px) {
+    .task-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .task-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .task-form-grid,
+    .task-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-item,
+    .upcoming-deadline-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-chart-container {
+        height: 220px;
+    }
+}

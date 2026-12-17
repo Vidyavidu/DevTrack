@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Overview | DevTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workspace.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div id="sidebarMount"></div>
+
+    <main class="workspace-main">
+
+        <header class="workspace-topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <span class="topbar-right">✦ Your productivity space</span>
+        </header>
+
+        <div class="workspace-content">
+
+            <section class="page-heading">
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1>Welcome back! ✦</h1>
+                <p>Build consistently. Learn every day. Track your growth.</p>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">Total Tasks</div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Completed Tasks</div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks accomplished</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Active Projects</div>
+                    <h2 id="totalProjects">0</h2>
+                    <p>Projects in your workspace</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Learning Tracks</div>
+                    <h2 id="totalTracks">0</h2>
+                    <p>Tracks you're pursuing</p>
+                </div>
+
+            </section>
+
+            <section class="workspace-grid">
+
+                <div class="workspace-card">
+                    <h3>Today's Productivity</h3>
+                    <p>Total time spent building and learning today.</p>
+                    <div class="workspace-stat" id="todayMinutes">0 min</div>
+                </div>
+
+                <div class="workspace-card">
+                    <h3>Task Completion</h3>
+                    <p>Your overall task completion rate.</p>
+                    <div class="workspace-stat" id="completionRate">0%</div>
+                </div>
+
+            </section>
+
+            <!-- Productivity Summary -->
+
+            <section class="overview-productivity">
+
+                <div class="overview-section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>Productivity Overview</h2>
+                        <p>Your consistency, achievements and time invested.</p>
+                    </div>
+                </div>
+
+                <div class="overview-metrics">
+
+                    <div class="overview-metric-card">
+                        <div class="overview-metric-icon">🔥</div>
+                        <p>Current Streak</p>
+                        <h2 id="currentStreak">0</h2>
+                        <span>Consecutive active days</span>
+                    </div>
+
+                    <div class="overview-metric-card">
+                        <div class="overview-metric-icon">✦</div>
+                        <p>Total Points</p>
+                        <h2 id="totalPoints">0</h2>
+                        <span>Earned through your activity</span>
+                    </div>
+
+                    <div class="overview-metric-card">
+                        <div class="overview-metric-icon">◷</div>
+                        <p>Total Hours</p>
+                        <h2 id="totalHours">0h</h2>
+                        <span>Time invested in building and learning</span>
+                    </div>
+
+                </div>
+
+                <div class="overview-chart-card">
+
+                    <div class="overview-chart-heading">
+                        <div>
+                            <h3>Weekly Activity</h3>
+                            <p>Building and learning hours over the last 7 days.</p>
+                        </div>
+
+                        <span class="chart-period-label">LAST 7 DAYS</span>
+                    </div>
+
+                    <div class="overview-chart-container">
+                        <canvas id="overviewActivityChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <p id="dashboardMessage" class="workspace-message"></p>
+
+        </div>
+    </main>
+
+    <script src="workspace.js"></script>
+
+    <script>
+        let overviewChart = null;
+
+        function formatTotalHours(minutes) {
+            const hours = Math.floor(minutes / 60);
+            const remainingMinutes = minutes % 60;
+
+            if (hours === 0) {
+                return remainingMinutes + "m";
+            }
+
+            if (remainingMinutes === 0) {
+                return hours + "h";
+            }
+
+            return hours + "h " + remainingMinutes + "m";
+        }
+
+        function createOverviewChart(activity) {
+            const canvas = document.getElementById("overviewActivityChart");
+
+            if (overviewChart) {
+                overviewChart.destroy();
+            }
+
+            overviewChart = new Chart(canvas, {
+                type: "bar",
+
+                data: {
+                    labels: activity.map(item => item.label),
+
+                    datasets: [
+                        {
+                            label: "Building",
+                            data: activity.map(item => item.building),
+                            backgroundColor: "#CDAD69",
+                            borderRadius: 5,
+                            barPercentage: 0.65
+                        },
+                        {
+                            label: "Learning",
+                            data: activity.map(item => item.learning),
+                            backgroundColor: "#89612B",
+                            borderRadius: 5,
+                            barPercentage: 0.65
+                        }
+                    ]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        mode: "index",
+                        intersect: false
+                    },
+
+                    plugins: {
+                        legend: {
+                            position: "top",
+                            align: "end",
+                            labels: {
+                                color: "#F7F4EC",
+                                usePointStyle: true,
+                                pointStyle: "circle",
+                                padding: 18
+                            }
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ": " +
+                                        context.parsed.y + " hours";
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: "#A6A29A"
+                            }
+                        },
+
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: {
+                                color: "#A6A29A",
+                                callback: value => value + "h"
+                            },
+                            grid: {
+                                color: "rgba(205, 173, 105, 0.10)"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        async function loadOverview() {
+            const message = document.getElementById("dashboardMessage");
+
+            try {
+                const data = await apiRequest("/dashboard");
+
+                document.getElementById("totalTasks").textContent =
+                    data.total_tasks;
+
+                document.getElementById("completedTasks").textContent =
+                    data.completed_tasks;
+
+                document.getElementById("totalProjects").textContent =
+                    data.total_projects;
+
+                document.getElementById("totalTracks").textContent =
+                    data.total_learning_tracks;
+
+                document.getElementById("todayMinutes").textContent =
+                    formatTotalHours(data.today_minutes);
+
+                document.getElementById("completionRate").textContent =
+                    data.completion_rate + "%";
+
+                document.getElementById("currentStreak").textContent =
+                    data.streak;
+
+                document.getElementById("totalPoints").textContent =
+                    data.points;
+
+                document.getElementById("totalHours").textContent =
+                    formatTotalHours(data.total_minutes);
+
+                createOverviewChart(data.weekly_activity || []);
+
+                message.textContent = "";
+
+            } catch (error) {
+                console.error("Overview error:", error);
+                message.textContent = error.message;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadOverview);
+    </script>
+
+</body>
+</html>
